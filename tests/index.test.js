@@ -74,7 +74,55 @@ describe("calculator", () => {
 });
 
 describe("Caesar Shift Cipher", () => {
-	it("test 1", () => {
+	it("No key remains unchanged", () => {
 		expect(caesar("hello")).toBe("hello");
+	});
+
+	it("Negative key", () => {
+		expect(caesar("hello", -3)).toBe("ebiil");
+	});
+
+	it("All lowercase, shift 3", () => {
+		expect(caesar("hello", 3)).toBe("khoor");
+	});
+
+	it("All uppercase, shift 3", () => {
+		expect(caesar("HELLO", 3)).toBe("KHOOR");
+	});
+
+	it("Wrapping test", () => {
+		expect(caesar("xyz", 3)).toBe("abc");
+	});
+
+	it("Wrapping test, uppercase mixed in", () => {
+		expect(caesar("xYz", 3)).toBe("aBc");
+	});
+
+	it("Wrapping alphanumerical test", () => {
+		expect(caesar("xYz12", 3)).toBe("aBc12");
+	});
+
+	it("Punctuation test", () => {
+		expect(caesar("hello!", 3)).toBe("khoor!");
+	});
+
+	it("Sentence test", () => {
+		expect(caesar("Hello Sarah!", 3)).toBe("Khoor Vdudk!");
+	});
+
+	it("invalid string", () => {
+		expect(() => caesar(33, 3)).toThrow(TypeError);
+	});
+
+	it("invalid key", () => {
+		expect(() => caesar("Test", "3")).toThrow(TypeError);
+	});
+
+	it("Float key", () => {
+		expect(caesar("Hello Sarah!", 3.6)).toBe("Khoor Vdudk!");
+	});
+
+	it("Negative Float key", () => {
+		expect(caesar("Hello Sarah!", -3.6)).toBe("Ebiil Pxoxe!");
 	});
 });
