@@ -1,3 +1,4 @@
+import { analyze } from "../analyze";
 import caesar from "../caesar";
 import calc from "../calculator";
 import { reverse } from "../reverse";
@@ -124,5 +125,69 @@ describe("Caesar Shift Cipher", () => {
 
 	it("Negative Float key", () => {
 		expect(caesar("Hello Sarah!", -3.6)).toBe("Ebiil Pxoxe!");
+	});
+});
+
+describe("Analyze function", () => {
+	it("Standard mixed array", () => {
+		expect(analyze([1, 8, 3, 4, 2, 6])).toEqual({
+			average: 4,
+			min: 1,
+			max: 8,
+			length: 6,
+		});
+	});
+
+	it("Single-element array", () => {
+		expect(analyze([42])).toEqual({
+			average: 42,
+			min: 42,
+			max: 42,
+			length: 1,
+		});
+	});
+
+	it("Negative numbers and zero", () => {
+		expect(analyze([-10, 0, 5, -5])).toEqual({
+			average: -2.5,
+			min: -10,
+			max: 5,
+			length: 4,
+		});
+	});
+
+	it("Floating-point / non-integer average", () => {
+		expect(analyze([1, 2, 2])).toEqual({
+			average: 1.6666666666666667,
+			min: 1,
+			max: 2,
+			length: 3,
+		});
+	});
+
+	it("Duplicate values / all identical elements", () => {
+		expect(analyze([7, 7, 7, 7])).toEqual({
+			average: 7,
+			min: 7,
+			max: 7,
+			length: 4,
+		});
+	});
+
+	it("Unsorted and descending arrays", () => {
+		expect(analyze([100, 25, 5, 50])).toEqual({
+			average: 45,
+			min: 5,
+			max: 100,
+			length: 4,
+		});
+	});
+
+	it("Non-number elements or empty/non-array input", () => {
+		expect(() => analyze(["7", 7, 7, 7])).toThrow(TypeError);
+	});
+
+	it("Analyze empty set of numbers", () => {
+		expect(analyze([])).toEqual({});
 	});
 });
